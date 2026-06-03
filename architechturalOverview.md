@@ -119,8 +119,8 @@ logging.basicConfig(
     handlers=[logging.StreamHandler(sys.stdout)]
 )
 
-INSIGHTSENTRY_WS = "wss://://insightsentry.com"
-API_KEY = "pfx_prod_secure_live_key_alpha_099"
+INSIGHTSENTRY_WS = "wss://realtime.insightsentry.com/live"
+API_KEY = "apps/py/insightSentry.com/.env"
 LOCK_KEY = "pfx:ingestor:lock"
 LOCK_TTL = 3000  # Milliseconds lease duration
 
@@ -431,7 +431,7 @@ This frontend workspace features a triple-tier asynchronous asset loader inside 
         function loadTradingViewEngine() {
             // Ordered network endpoints (1. Local Server, 2. Cloudflare Enterprise, 3. Unpkg Last Resort)
             const endpoints = [
-                "https://privatefundex.com",
+                "/static/js/lightweight-charts.js",     // relative path assumes current domain
                 "https://cloudflare.com",
                 "https://unpkg.com"
             ];
@@ -545,7 +545,7 @@ This frontend workspace features a triple-tier asynchronous asset loader inside 
             }
 
             // Fetch Historical Data and Initialize WebSocket Connection
-            fetch('https://privatefundex.com')
+            fetch('/api/v1/history')            // using absolute endpoint path
                 .then(res => res.json())
                 .then(history => {
                     candleSeries.setData(history);
